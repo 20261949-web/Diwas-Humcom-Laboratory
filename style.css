@@ -1,0 +1,183 @@
+/* ===== FITFORLIFE STYLES (shared by all 7 pages) ===== */
+
+/* 1. COLORS AND SIZES - change them here and the whole site updates */
+:root {
+  --burgundy: rgb(107, 29, 42);
+  --burgundy-deep: #4a0f1b;
+  --cream: #f6efe3;
+  --ivory: #fffbf4;
+  --text: #2a1418;
+  --line: #e4d6c2;
+  --rose: #c0394f;          /* glow and focus color */
+  --gold: #e3b563;          /* small accent: logo ring, button halo */
+  --glow: 192, 57, 79;      /* same rose, as r, g, b so we can fade it */
+  --radius: 14px;
+
+  /* GLOW: soft by default, stronger on hover */
+  --glow-soft:   0 0 0 1px rgba(var(--glow), .18),
+                 0 0 18px rgba(var(--glow), .30),
+                 0 10px 26px rgba(107, 29, 42, .12);
+  --glow-strong: 0 0 0 1px rgba(var(--glow), .45),
+                 0 0 30px rgba(var(--glow), .55),
+                 0 12px 30px rgba(107, 29, 42, .18);
+}
+
+/* 2. PAGE BASICS */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 96px; }              /* anchors stop below the sticky header */
+
+body {
+  margin: 0; min-height: 100vh;
+  display: flex; flex-direction: column;       /* footer stays at the bottom on short pages */
+  background: var(--cream); color: var(--text);
+  font: 16px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+/* TEXT STYLES: one serif for headings, one sans for reading */
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: var(--burgundy);
+             line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(2rem, 4.2vw, 3rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+h3 { font-size: 1.25rem; }
+p  { margin: 0 0 1em; }
+a  { color: var(--burgundy); text-underline-offset: 3px; }
+ul, ol { padding-left: 1.3em; margin: 0 0 1em; }
+li { margin-bottom: 8px; }
+
+/* MAIN: centered column, comfortable width */
+main { width: 100%; max-width: 1200px; margin: 0 auto; padding: 40px 24px 56px; flex: 1; }
+
+/* Page title and intro sentence are centered, to match the centered menu */
+main > h1 { text-align: center; margin-bottom: .35em; }
+main > p  { text-align: center; max-width: 60ch; margin: 0 auto 32px; font-size: 1.1rem; }
+main > h1 + .split, main > h1 + .cards { margin-top: 32px; }
+
+/* 3. ACCESSIBILITY: skip link (shows only when you press Tab) and focus outline */
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 10px; top: 10px; z-index: 2000; background: white; color: var(--burgundy); padding: 8px 12px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+header a:focus-visible, footer a:focus-visible { outline-color: white; }
+
+/* 4. IMAGES AND VIDEOS: same rounded frame and rose glow everywhere */
+img, video {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--radius);
+  border: 2px solid rgba(var(--glow), .55);
+  box-shadow: var(--glow-soft);
+  transition: box-shadow .25s ease;
+}
+img:hover, video:hover { box-shadow: var(--glow-strong); }
+img   { aspect-ratio: 4 / 3; object-fit: cover; }       /* photos fill the frame */
+video { aspect-ratio: 16 / 9; object-fit: contain; background: #000; }  /* videos are never cropped */
+
+/* Stand-alone video: centered, not too wide */
+.video { max-width: 880px; margin: 32px auto 0; }
+.split .video { max-width: none; margin: 0; }
+
+/* 5. HEADER, LOGO AND NAVIGATION
+   Three zones: logo on the left, menu in the exact center. */
+header {
+  position: sticky; top: 0; z-index: 1000;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+  padding: 10px 28px;
+  background: var(--burgundy);
+  box-shadow: 0 4px 22px rgba(var(--glow), .40);
+}
+.logo { justify-self: start; display: inline-flex; align-items: center; gap: 10px;
+        color: white; font: 700 1.4rem/1 Georgia, "Times New Roman", serif;
+        letter-spacing: .01em; text-decoration: none; }
+.logo img { width: 42px; height: 42px; aspect-ratio: 1; object-fit: contain;
+            border: 0; border-radius: 50%; box-shadow: 0 0 14px rgba(227, 181, 99, .6); }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+nav a { color: white; text-decoration: none; font-weight: 600; font-size: .95rem;
+        padding: 7px 14px; border-radius: 999px; transition: background .2s, box-shadow .2s; }
+nav a:hover { background: rgba(255, 255, 255, .18); }
+nav a.current { background: var(--cream); color: var(--burgundy); box-shadow: 0 0 14px rgba(246, 239, 227, .55); }
+
+/* 6. HOME PAGE BIG BANNER */
+.hero { background: var(--burgundy); color: white; border-radius: 20px;
+        padding: clamp(24px, 4vw, 48px); margin-bottom: 32px; box-shadow: var(--glow-soft); }
+.hero h1 { color: white; font-size: clamp(2.2rem, 5vw, 3.4rem); margin-top: 0; }
+.hero.split p { font-size: 1.2rem; max-width: 34ch; margin-bottom: 1.2em; }
+.hero img { border-color: rgba(246, 239, 227, .75); }
+.button { display: inline-block; background: var(--cream); color: var(--burgundy);
+          font-weight: 700; padding: 11px 26px; border-radius: 999px; text-decoration: none;
+          transition: box-shadow .2s, transform .2s; }
+.button:hover { box-shadow: 0 0 0 3px rgba(227, 181, 99, .65), 0 0 24px rgba(246, 239, 227, .7); }
+
+/* 7. CARDS: glowing boxes that sit side by side and wrap on small screens */
+.cards { display: flex; flex-wrap: wrap; gap: 22px; }
+.card { flex: 1 1 200px; background: var(--ivory); padding: 20px;
+        border: 1px solid rgba(var(--glow), .45); border-radius: var(--radius);
+        box-shadow: var(--glow-soft); transition: box-shadow .25s ease, transform .25s ease; }
+.card:hover { box-shadow: var(--glow-strong); transform: translateY(-3px); }
+.card h2, .card h3 { margin-top: 0; }
+.card p:last-child { margin-bottom: 0; }
+.card img { margin-bottom: 14px; }
+
+/* 8. SIDE-BY-SIDE LAYOUT: picture on one side, text on the other.
+   On a phone (narrow screen) they stack on top of each other. */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px);
+         align-items: center; margin-bottom: 32px; }
+.split > * { min-width: 0; }
+.split > div > h2:first-child { margin-top: 0; }
+.hero.split { gap: clamp(24px, 4vw, 56px); }
+.top { align-items: start; }
+/* cards beside a picture stack in one column so they never wrap unevenly */
+.split .cards { flex-direction: column; }
+.split .cards .card { flex: 0 0 auto; }
+
+/* 9. TABLE AND NOTE BOX */
+table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--ivory);
+        border: 1px solid rgba(var(--glow), .45); border-radius: var(--radius); box-shadow: var(--glow-soft); }
+caption { caption-side: top; text-align: left; padding-bottom: 12px;
+          font: 700 1.25rem Georgia, "Times New Roman", serif; color: var(--burgundy); }
+th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: var(--burgundy); color: white; border-bottom: 0; }
+tr:first-child th:first-child { border-top-left-radius: calc(var(--radius) - 2px); }
+tr:first-child th:last-child  { border-top-right-radius: calc(var(--radius) - 2px); }
+tr:last-child td { border-bottom: 0; }
+tr:last-child td:first-child { border-bottom-left-radius: calc(var(--radius) - 2px); }
+tr:last-child td:last-child  { border-bottom-right-radius: calc(var(--radius) - 2px); }
+tr:nth-child(even) td { background: rgba(246, 239, 227, .65); }
+
+.note { border-left: 6px solid var(--burgundy); background: var(--ivory); padding: 14px 18px;
+        border-radius: 0 var(--radius) var(--radius) 0; box-shadow: var(--glow-soft); }
+
+/* 10. FOOTER */
+footer { background: var(--burgundy); color: white; padding: 22px 20px; text-align: center;
+         box-shadow: 0 -4px 22px rgba(var(--glow), .30); }
+footer p { margin: 0; }
+footer a { color: white; }
+
+/* 11. HORIZONTAL ROW (exercise cards)
+   Cards sit side by side in ONE row. If they don't all fit, the row scrolls sideways.
+   The extra padding (cancelled by the negative margin) keeps the glow from being cut off. */
+.row { flex-wrap: nowrap; overflow-x: auto; padding: 14px 16px 26px; margin: -14px -16px -10px; }
+.row .card { flex: 1 0 240px; }
+.row:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+
+/* 12. PLACEHOLDERS (only needed if you ever add empty image/video boxes again) */
+.placeholder { background: #ecdcc6; border: 2px dashed var(--burgundy); border-radius: var(--radius);
+               aspect-ratio: 16 / 9; width: 100%; display: flex; align-items: center;
+               justify-content: center; text-align: center; box-shadow: var(--glow-soft); }
+
+/* 13. SMALL SCREENS */
+@media (max-width: 1180px) {
+  header { grid-template-columns: 1fr; justify-items: center; gap: 10px; padding: 12px 16px; }
+  .logo { justify-self: center; }
+}
+@media (max-width: 800px) {
+  header { position: static; }                  /* a tall header would hide too much of a phone screen */
+  main { padding: 28px 18px 40px; }
+  .split { grid-template-columns: 1fr; }
+  .hero.split p { max-width: none; }
+}
+
+/* 14. PEOPLE WHO PREFER LESS MOTION */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+  .card:hover { transform: none; }
+}
